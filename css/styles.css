@@ -1245,3 +1245,93 @@ a.card p { color: var(--muted); font-size: 1rem; }
   color: var(--muted);
 }
 .faq-list details a { color: var(--purple-600); text-decoration: underline; }
+
+/* =========================================================
+   22. ADMIN AREA
+   ========================================================= */
+.admin { padding: 3rem 0 5rem; min-height: 100vh; background: var(--lavender-50); }
+.admin h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.admin h1 em { font-style: italic; color: var(--purple-600); }
+.admin-meta { color: var(--muted); font-size: 0.95rem; }
+
+.admin-login {
+  max-width: 440px;
+  margin: 8vh auto 0;
+  padding: 2.5rem 2rem;
+  background: var(--white);
+  border: 1px solid var(--lavender-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+.admin-login > p { color: var(--muted); margin: 0.5rem 0 1.5rem; }
+.admin-login-form { display: grid; gap: 1.1rem; }
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.admin-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.admin-toolbar .field { min-width: 200px; }
+
+.admin-message {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--lavender-100);
+  color: var(--purple-800);
+}
+.admin-message.is-error { background: #fdecea; color: #8c1d18; }
+.admin-empty { padding: 2rem; text-align: center; color: var(--muted); }
+
+.enquiry-list { display: grid; gap: 1.25rem; }
+.enquiry-card {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--lavender-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+.enquiry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.enquiry-head h3 { margin-bottom: 0.15rem; }
+.enquiry-head select {
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid var(--lavender-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+.enquiry-meta { font-size: 0.9rem; color: var(--muted); }
+.enquiry-contact { margin: 0.9rem 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.enquiry-contact a { color: var(--purple-600); text-decoration: underline; }
+
+.enquiry-card details summary { cursor: pointer; font-weight: 700; color: var(--purple-600); }
+.enquiry-details {
+  display: grid;
+  grid-template-columns: minmax(130px, 220px) 1fr;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+.enquiry-details dt { font-weight: 700; color: var(--purple-800); }
+.enquiry-details dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; white-space: pre-wrap; }
+.enquiry-file { margin-top: 1.25rem; padding: 0.6rem 1.2rem; font-size: 0.8rem; }
+
+@media (max-width: 600px) {
+  .enquiry-details { grid-template-columns: 1fr; gap: 0.15rem; }
+  .enquiry-details dd { margin-bottom: 0.6rem; }
+}
