@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Chisom Obi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <!-- Note the ../ because this file is inside the admin folder -->
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <main class="admin">
+    <div class="container">
+
+      <!-- ===== LOGIN ===== -->
+      <section id="loginView" class="admin-login">
+        <h1>Admin <em>login</em></h1>
+        <p>For Chisom only.</p>
+        <form id="loginForm" class="admin-login-form">
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" autocomplete="current-password" required>
+          </div>
+          <p class="field-error" id="loginError" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary" id="loginButton">Log in</button>
+        </form>
+      </section>
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="dashboardView" hidden>
+        <div class="admin-top">
+          <div>
+            <h1>Enquiries</h1>
+            <p class="admin-meta">Signed in as <span id="signedInAs"></span></p>
+          </div>
+          <button type="button" class="btn btn--outline" id="signOutBtn">Log out</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="field">
+            <label for="statusFilter">Show</label>
+            <select id="statusFilter">
+              <option value="all">All enquiries</option>
+              <option value="new">New</option>
+              <option value="in_review">In review</option>
+              <option value="replied">Replied</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <p id="summary" class="admin-meta"></p>
+        </div>
+
+        <p id="adminMessage" class="admin-message" role="status" hidden></p>
+        <div id="enquiryList" class="enquiry-list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Supabase's browser library, loaded from a CDN (no install needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
