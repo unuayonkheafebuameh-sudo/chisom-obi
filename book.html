@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book / Enquire | Chisom Obi</title>
+  <meta name="description" content="Send an enquiry to Chisom Obi about screenwriting and story development, UGC and content creation, or speaking engagements.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Book / Enquire</span>
+        <h1>Let's work <em>together.</em></h1>
+        <p>
+          Have a story you want to bring to life? Need creative content for your brand?
+          Looking for a speaker for your next event?
+        </p>
+        <p>
+          Choose the service you're interested in and share a few details. Chisom will review
+          your enquiry and respond about the next steps.
+        </p>
+      </div>
+    </section>
+
+    <section class="section form-section">
+      <div class="container form-wrap">
+
+        <!-- TEMPORARY: delete this notice in Stage 4 when the form really sends -->
+        <div class="notice dev-notice">
+          <strong>Development note:</strong> this form does not send or save anything yet.
+          Real submission is added in Stage 4.
+        </div>
+
+        <form id="enquiryForm" class="enquiry-form">
+
+          <!-- STEP 1: choose a service -->
+          <fieldset class="form-step">
+            <legend>1. What do you need?</legend>
+            <div class="service-options">
+
+              <label class="service-option">
+                <input type="radio" name="service" value="screenwriting" required>
+                <span class="service-option-body">
+                  <strong>Screenwriting &amp; Story Development</strong>
+                  <small>Screenplays, adaptations, story ideas, script consulting</small>
+                </span>
+              </label>
+
+              <label class="service-option">
+                <input type="radio" name="service" value="ugc">
+                <span class="service-option-body">
+                  <strong>UGC &amp; Content Creation</strong>
+                  <small>UGC videos, brand content, creative storytelling</small>
+                </span>
+              </label>
+
+              <label class="service-option">
+                <input type="radio" name="service" value="speaking">
+                <span class="service-option-body">
+                  <strong>Speaking Engagement</strong>
+                  <small>Schools, churches, conferences, workshops</small>
+                </span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <!-- STEP 2: contact details (shared by all services) -->
+          <fieldset class="form-step">
+            <legend>2. Your details</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="full_name">Full name</label>
+                <input type="text" id="full_name" name="full_name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone / WhatsApp number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+              </div>
+              <div class="field">
+                <label for="country">Country</label>
+                <input type="text" id="country" name="country" autocomplete="country-name" required>
+              </div>
+              <div class="field field--full">
+                <label for="organisation">Company or organisation <span class="optional">(optional)</span></label>
+                <input type="text" id="organisation" name="organisation" autocomplete="organization">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3A: screenwriting questions -->
+          <fieldset class="form-step service-fields" data-service="screenwriting" hidden disabled>
+            <legend>3. About your project</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="project_type">Project type</label>
+                <select id="project_type" name="project_type" required>
+                  <option value="">Select one</option>
+                  <option value="screenplay">Screenplay writing</option>
+                  <option value="adaptation">Book-to-screen adaptation</option>
+                  <option value="ideation">Story ideation / development</option>
+                  <option value="consulting">Script consulting</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="source_type">Original idea or existing book/story?</label>
+                <select id="source_type" name="source_type" required>
+                  <option value="">Select one</option>
+                  <option value="original">Original idea</option>
+                  <option value="existing">Existing book or story</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="sw_description">Brief project description and current stage</label>
+                <textarea id="sw_description" name="sw_description" rows="5" required></textarea>
+              </div>
+              <div class="field">
+                <label for="deliverable">Desired deliverable</label>
+                <input type="text" id="deliverable" name="deliverable" placeholder="e.g. A feature-length screenplay" required>
+              </div>
+              <div class="field">
+                <label for="length">Expected length or word count <span class="optional">(if known)</span></label>
+                <input type="text" id="length" name="length" placeholder="e.g. 90 pages">
+              </div>
+              <div class="field">
+                <label for="sw_timeline">Expected timeline</label>
+                <input type="text" id="sw_timeline" name="sw_timeline" placeholder="e.g. Within 3 months" required>
+              </div>
+              <div class="field">
+                <label for="sw_budget">Budget range</label>
+                <select id="sw_budget" name="sw_budget" required>
+                  <option value="">Select one</option>
+                  <optgroup label="Naira (₦)">
+                    <option>Under ₦100,000</option>
+                    <option>₦100,000 – ₦500,000</option>
+                    <option>₦500,000 – ₦1,500,000</option>
+                    <option>Above ₦1,500,000</option>
+                  </optgroup>
+                  <optgroup label="US dollars ($)">
+                    <option>Under $250</option>
+                    <option>$250 – $1,000</option>
+                    <option>$1,000 – $3,000</option>
+                    <option>Above $3,000</option>
+                  </optgroup>
+                  <option>Not sure / open to a quote</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="attachment">Project brief or manuscript <span class="optional">(optional)</span></label>
+                <input type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx">
+                <small class="hint">PDF or Word file, up to 10 MB. Your file stays private.</small>
+                <p class="field-error" id="attachmentError" role="alert" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3B: UGC questions -->
+          <fieldset class="form-step service-fields" data-service="ugc" hidden disabled>
+            <legend>3. About your brand</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="brand_name">Brand name</label>
+                <input type="text" id="brand_name" name="brand_name" required>
+              </div>
+              <div class="field">
+                <label for="brand_link">Website or social media link</label>
+                <input type="url" id="brand_link" name="brand_link" placeholder="https://" required>
+              </div>
+              <div class="field field--full">
+                <label for="product">Product or service</label>
+                <input type="text" id="product" name="product" required>
+              </div>
+              <div class="field">
+                <label for="content_type">Type of content required</label>
+                <input type="text" id="content_type" name="content_type" placeholder="e.g. Unboxing, product demo" required>
+              </div>
+              <div class="field">
+                <label for="deliverables_count">Number of videos or deliverables</label>
+                <input type="number" id="deliverables_count" name="deliverables_count" min="1" required>
+              </div>
+              <div class="field field--full">
+                <label for="objective">Campaign objective</label>
+                <textarea id="objective" name="objective" rows="3" required></textarea>
+              </div>
+              <div class="field">
+                <label for="delivery_date">Preferred delivery date</label>
+                <input type="date" id="delivery_date" name="delivery_date">
+              </div>
+              <div class="field">
+                <label for="ugc_budget">Budget range</label>
+                <select id="ugc_budget" name="ugc_budget" required>
+                  <option value="">Select one</option>
+                  <optgroup label="Naira (₦)">
+                    <option>Under ₦100,000</option>
+                    <option>₦100,000 – ₦500,000</option>
+                    <option>₦500,000 – ₦1,500,000</option>
+                    <option>Above ₦1,500,000</option>
+                  </optgroup>
+                  <optgroup label="US dollars ($)">
+                    <option>Under $250</option>
+                    <option>$250 – $1,000</option>
+                    <option>$1,000 – $3,000</option>
+                    <option>Above $3,000</option>
+                  </optgroup>
+                  <option>Not sure / open to a quote</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="ugc_notes">Additional instructions <span class="optional">(optional)</span></label>
+                <textarea id="ugc_notes" name="ugc_notes" rows="3"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3C: speaking questions -->
+          <fieldset class="form-step service-fields" data-service="speaking" hidden disabled>
+            <legend>3. About your event</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="event_name">Organisation or event name</label>
+                <input type="text" id="event_name" name="event_name" required>
+              </div>
+              <div class="field">
+                <label for="event_type">Type of event</label>
+                <input type="text" id="event_type" name="event_type" placeholder="e.g. Youth conference" required>
+              </div>
+              <div class="field">
+                <label for="audience">Audience and age group</label>
+                <input type="text" id="audience" name="audience" placeholder="e.g. Teenage girls, 13–18" required>
+              </div>
+              <div class="field">
+                <label for="audience_size">Expected audience size</label>
+                <input type="number" id="audience_size" name="audience_size" min="1" required>
+              </div>
+              <div class="field field--full">
+                <label for="topic">Proposed topic</label>
+                <input type="text" id="topic" name="topic" required>
+              </div>
+              <div class="field">
+                <label for="event_date">Event date</label>
+                <input type="date" id="event_date" name="event_date" required>
+              </div>
+              <div class="field">
+                <label for="event_location">Event location</label>
+                <input type="text" id="event_location" name="event_location" required>
+              </div>
+              <div class="field">
+                <label for="format">In person or virtual?</label>
+                <select id="format" name="format" required>
+                  <option value="">Select one</option>
+                  <option value="in-person">In person</option>
+                  <option value="virtual">Virtual</option>
+                  <option value="either">Either / to be discussed</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="duration">Session duration</label>
+                <input type="text" id="duration" name="duration" placeholder="e.g. 45 minutes" required>
+              </div>
+              <div class="field field--full">
+                <label for="speaking_budget">Speaking budget</label>
+                <select id="speaking_budget" name="speaking_budget" required>
+                  <option value="">Select one</option>
+                  <optgroup label="Naira (₦)">
+                    <option>Under ₦100,000</option>
+                    <option>₦100,000 – ₦500,000</option>
+                    <option>₦500,000 – ₦1,500,000</option>
+                    <option>Above ₦1,500,000</option>
+                  </optgroup>
+                  <optgroup label="US dollars ($)">
+                    <option>Under $250</option>
+                    <option>$250 – $1,000</option>
+                    <option>$1,000 – $3,000</option>
+                    <option>Above $3,000</option>
+                  </optgroup>
+                  <option>Not sure / open to a quote</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="speaking_notes">Additional information <span class="optional">(optional)</span></label>
+                <textarea id="speaking_notes" name="speaking_notes" rows="3"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="form-note">
+            Submitting an enquiry does not confirm a booking. A booking is confirmed only after
+            scope, availability, fees and terms have been agreed.
+          </p>
+
+          <button type="submit" class="btn btn--primary">Send enquiry</button>
+        </form>
+
+        <!-- Shown after a successful submission -->
+        <div id="confirmation" class="confirmation" tabindex="-1" hidden>
+          <h2>Thank you!</h2>
+          <p>
+            Thank you for reaching out to Chisom Obi. Your enquiry has been received.
+            I'll review the information and get back to you with the next steps.
+          </p>
+          <a href="index.html" class="btn btn--outline">Back to home</a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
