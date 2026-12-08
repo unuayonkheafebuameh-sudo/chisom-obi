@@ -15,7 +15,8 @@ const NAV_LINKS = [
 ];
 
 // 2. Work out which page we are on, so we can highlight its link.
-const currentPage = location.pathname.split("/").pop() || "index.html";
+let currentPage = location.pathname.split("/").pop() || "index.html";
+if (!currentPage.endsWith(".html")) currentPage += ".html";
 
 // 3. Build the HTML for the desktop links.
 const desktopLinks = NAV_LINKS.map((link) => {
