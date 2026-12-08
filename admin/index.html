@@ -9,8 +9,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-
-  <!-- Note the ../ because this file is inside the admin folder -->
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -40,36 +38,62 @@
       <section id="dashboardView" hidden>
         <div class="admin-top">
           <div>
-            <h1>Enquiries</h1>
+            <h1>Dashboard</h1>
             <p class="admin-meta">Signed in as <span id="signedInAs"></span></p>
           </div>
           <button type="button" class="btn btn--outline" id="signOutBtn">Log out</button>
         </div>
 
-        <div class="admin-toolbar">
-          <div class="field">
-            <label for="statusFilter">Show</label>
-            <select id="statusFilter">
-              <option value="all">All enquiries</option>
-              <option value="new">New</option>
-              <option value="in_review">In review</option>
-              <option value="replied">Replied</option>
-              <option value="closed">Closed</option>
-            </select>
-          </div>
-          <p id="summary" class="admin-meta"></p>
-        </div>
+        <nav class="admin-tabs" aria-label="Admin sections">
+          <button type="button" data-tab="overview" class="is-active">Overview</button>
+          <button type="button" data-tab="enquiries">Enquiries</button>
+          <button type="button" data-tab="portfolio_items">Portfolio</button>
+          <button type="button" data-tab="testimonials">Testimonials</button>
+          <button type="button" data-tab="client_logos">Client logos</button>
+        </nav>
 
         <p id="adminMessage" class="admin-message" role="status" hidden></p>
-        <div id="enquiryList" class="enquiry-list"></div>
+
+        <!-- Overview -->
+        <section id="tab-overview" class="admin-panel">
+          <h2>Overview</h2>
+          <div id="overviewStats" class="stat-grid"></div>
+          <p class="admin-meta">
+            Tip: new items stay hidden until you switch on "Show on the website".
+          </p>
+        </section>
+
+        <!-- Enquiries -->
+        <section id="tab-enquiries" class="admin-panel" hidden>
+          <h2>Enquiries</h2>
+          <div class="admin-toolbar">
+            <div class="field">
+              <label for="statusFilter">Show</label>
+              <select id="statusFilter">
+                <option value="all">All enquiries</option>
+                <option value="new">New</option>
+                <option value="in_review">In review</option>
+                <option value="replied">Replied</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+            <p id="summary" class="admin-meta"></p>
+          </div>
+          <div id="enquiryList" class="enquiry-list"></div>
+        </section>
+
+        <!-- Content panels are built by admin.js -->
+        <section id="tab-portfolio_items" class="admin-panel" hidden></section>
+        <section id="tab-testimonials" class="admin-panel" hidden></section>
+        <section id="tab-client_logos" class="admin-panel" hidden></section>
       </section>
 
     </div>
   </main>
 
-  <!-- Supabase's browser library, loaded from a CDN (no install needed) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/supabase-config.js"></script>
+  <script src="../js/media-utils.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>
