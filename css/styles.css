@@ -1448,3 +1448,15 @@ a.card p { color: var(--muted); font-size: 1rem; }
   .content-card { grid-template-columns: 1fr; }
   .content-thumb { width: 100%; height: 160px; }
 }
+/* =========================================================
+   24. FORM: SPAM TRAP + SPAM CHECK
+   ========================================================= */
+/* Hidden from people, but not from bots. Not display:none, which some bots skip. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#turnstileBox { min-height: 65px; }
