@@ -288,7 +288,16 @@
               </div>
             </div>
           </fieldset>
+          <!-- Hidden trap for bots: real visitors never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
 
+          <!-- Cloudflare Turnstile spam check -->
+          <div id="turnstileBox"></div>
+
+          <p class="field-error" id="formError" role="alert" hidden></p>
           <p class="form-note">
             Submitting an enquiry does not confirm a booking. A booking is confirmed only after
             scope, availability, fees and terms have been agreed.
