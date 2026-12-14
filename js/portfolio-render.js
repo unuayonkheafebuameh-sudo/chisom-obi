@@ -60,13 +60,16 @@ function portfolioCard(item) {
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     media.append(frame);
     card.append(media);
-  } else if (item.image_path) {
-    const media = make("div", undefined, "portfolio-media");
+   } else if (item.image_path) {
+    const media = make("button", undefined, "portfolio-media portfolio-media--zoom");
+    media.type = "button";
+    media.setAttribute("aria-label", "View larger image: " + item.title);
     const img = document.createElement("img");
     img.src = publicUrl(item.image_path);
     img.alt = item.title;
     img.loading = "lazy";
     media.append(img);
+    media.addEventListener("click", () => openLightbox(publicUrl(item.image_path), item.title));
     card.append(media);
   }
 
