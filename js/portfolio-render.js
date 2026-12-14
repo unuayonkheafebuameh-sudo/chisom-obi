@@ -7,7 +7,10 @@ const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const MEDIA_BUCKET = "site-media";
 
-function publicUrl /* ---------- Full-size image viewer ---------- */
+function publicUrl(path) {
+  return db.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+/* ---------- Full-size image viewer ---------- */
 let lightbox;
 
 function openLightbox(src, alt) {
@@ -33,8 +36,6 @@ function openLightbox(src, alt) {
   img.src = src;
   img.alt = alt;
   lightbox.showModal();
-}(path) {
-  return db.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
 function metaLine(label, value) {
