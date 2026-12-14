@@ -7,7 +7,33 @@ const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const MEDIA_BUCKET = "site-media";
 
-function publicUrl(path) {
+function publicUrl /* ---------- Full-size image viewer ---------- */
+let lightbox;
+
+function openLightbox(src, alt) {
+  if (!lightbox) {
+    lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+
+    const img = document.createElement("img");
+    const close = make("button", "Close", "lightbox-close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close image");
+    close.addEventListener("click", () => lightbox.close());
+
+    // Clicking the dark area outside the image also closes it
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    lightbox.append(img, close);
+    document.body.append(lightbox);
+  }
+  const img = lightbox.querySelector("img");
+  img.src = src;
+  img.alt = alt;
+  lightbox.showModal();
+}(path) {
   return db.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
