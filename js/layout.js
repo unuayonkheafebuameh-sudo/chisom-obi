@@ -1,3 +1,11 @@
+/* Favicon: added to every page from here, so we only maintain it once */
+if (!document.querySelector('link[rel="icon"]')) {
+  const icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.type = "image/svg+xml";
+  icon.href = "/favicon.svg";
+  document.head.append(icon);
+}
 /* =========================================================
    layout.js: builds the navbar (desktop + mobile) once
    and inserts it into every page.
