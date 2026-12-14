@@ -1,3 +1,11 @@
+/* Cloudflare Web Analytics: cookie-free visit counts */
+if (!document.querySelector('script[data-cf-beacon]')) {
+  const beacon = document.createElement("script");
+  beacon.defer = true;
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.setAttribute"({"5fa0fe6d1a5b4372909f676dfdcfab40"}));
+  document.head.append(beacon);
+}
 /* Favicon: added to every page from here, so we only maintain it once */
 if (!document.querySelector('link[rel="icon"]')) {
   const icon = document.createElement("link");
