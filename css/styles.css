@@ -1,25 +1,21 @@
 /* =========================================================
-   1. DESIGN TOKENS (our colours, fonts, spacing)
-   Change a value here and the whole site updates.
+   1. DESIGN TOKENS
    ========================================================= */
 :root {
-  /* Colours: white dominates, purple is the accent */
   --white: #ffffff;
-  --lavender-50: #faf7ff;   /* very soft purple tint for alternate sections */
+  --lavender-50: #faf7ff;
   --lavender-100: #f1e9fc;
   --lavender-200: #e2d3f7;
-  --purple-500: #8a4fd9;    /* lighter purple for hovers and details */
-  --purple-600: #6b2fbf;    /* MAIN purple */
-  --purple-800: #3f1a7a;    /* deep purple for dark sections */
-  --gold: #e9b96e;          /* small warm accent, use sparingly */
-  --ink: #1f1633;           /* main text colour */
-  --muted: #5f5674;         /* secondary text colour */
+  --purple-500: #8a4fd9;
+  --purple-600: #6b2fbf;
+  --purple-800: #3f1a7a;
+  --gold: #e9b96e;
+  --ink: #1f1633;
+  --muted: #5f5674;
 
-  /* Fonts */
   --font-heading: "Fraunces", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
 
-  /* Shape and depth */
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 32px;
@@ -27,12 +23,11 @@
   --shadow-soft: 0 6px 24px rgba(63, 26, 122, 0.08);
   --shadow-lift: 0 14px 40px rgba(63, 26, 122, 0.16);
 
-  /* Spacing between page sections */
   --section-space: clamp(4rem, 8vw, 7rem);
 }
 
 /* =========================================================
-   2. RESET (removes browser default quirks)
+   2. RESET
    ========================================================= */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
@@ -42,7 +37,7 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 
 /* =========================================================
-   3. BASE TEXT STYLES
+   3. BASE TEXT
    ========================================================= */
 body {
   background: var(--white);
@@ -59,14 +54,12 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
   color: var(--ink);
 }
-
 h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 700; }
 h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; }
 h3 { font-size: clamp(1.25rem, 2.5vw, 1.6rem); font-weight: 600; }
 
 p + p { margin-top: 1rem; }
 
-/* Small uppercase label that sits above headings */
 .eyebrow {
   display: inline-block;
   font-size: 0.8rem;
@@ -84,7 +77,6 @@ p + p { margin-top: 1rem; }
   width: min(1160px, 100% - 2.5rem);
   margin-inline: auto;
 }
-
 .section { padding-block: var(--section-space); }
 .section--tint { background: var(--lavender-50); }
 .section--dark { background: var(--purple-800); color: var(--white); }
@@ -115,7 +107,6 @@ p + p { margin-top: 1rem; }
   transition: transform 0.2s ease, box-shadow 0.2s ease,
               background-color 0.2s ease, color 0.2s ease;
 }
-
 .btn:hover { transform: translateY(-2px); }
 
 .btn--primary { background: var(--purple-600); color: var(--white); box-shadow: var(--shadow-soft); }
@@ -143,13 +134,10 @@ p + p { margin-top: 1rem; }
 /* =========================================================
    7. ACCESSIBILITY
    ========================================================= */
-/* Visible outline for keyboard users */
 :focus-visible {
   outline: 3px solid var(--purple-500);
   outline-offset: 3px;
 }
-
-/* Respect people who turn off animations on their device */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -157,20 +145,19 @@ p + p { margin-top: 1rem; }
     transition: none !important;
   }
 }
+
 /* =========================================================
    8. NAVIGATION
    ========================================================= */
-
-/* ---------- Desktop floating pill ---------- */
 .site-header {
   position: sticky;
   top: 1rem;
   z-index: 100;
   display: flex;
   justify-content: center;
-  align-items: flex-start; /* stops the pill from being squashed */
+  align-items: flex-start;
   padding-inline: 1rem;
-  height: 0; /* header takes no space, so the bar floats over the hero */
+  height: 0;
 }
 
 .nav-pill {
@@ -218,14 +205,10 @@ p + p { margin-top: 1rem; }
 
 .nav-cta { padding: 0.75rem 1.4rem; white-space: nowrap; }
 
-/* Mobile-only parts are hidden on desktop */
 .dock, .sheet, .sheet-backdrop { display: none; }
 
-/* ---------- Mobile: bottom dock + slide-up sheet ---------- */
 @media (max-width: 900px) {
   .site-header { display: none; }
-
-  /* Space so the dock never covers the end of the page */
   body { padding-bottom: 6rem; }
 
   .dock {
@@ -311,17 +294,17 @@ p + p { margin-top: 1rem; }
   .sheet-links a[aria-current="page"] { color: var(--gold); }
   .sheet .btn { width: 100%; }
 }
+
 /* =========================================================
    9. HOMEPAGE HERO
    ========================================================= */
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(7rem, 12vw, 9rem); /* room for the floating nav */
+  padding-top: clamp(7rem, 12vw, 9rem);
   padding-bottom: var(--section-space);
 }
 
-/* Soft purple glows behind the content */
 .hero-glow {
   position: absolute;
   border-radius: 50%;
@@ -365,7 +348,6 @@ p + p { margin-top: 1rem; }
   margin-top: 2rem;
 }
 
-/* Extra button styles used by the hero */
 .btn--ghost { color: var(--purple-600); padding-inline: 1rem; }
 .btn--ghost:hover { background: var(--lavender-100); }
 
@@ -382,30 +364,13 @@ p + p { margin-top: 1rem; }
 }
 .btn--whatsapp:hover { background: var(--purple-600); color: var(--white); }
 
-/* Arch-shaped placeholder for the photo */
 .hero-visual { display: flex; justify-content: center; }
 
-.photo-placeholder {
-  width: min(380px, 100%);
-  aspect-ratio: 4 / 5;
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  text-align: center;
-  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
-  background: linear-gradient(160deg, var(--lavender-100), var(--lavender-200));
-  border: 2px dashed var(--purple-500);
-  color: var(--purple-800);
-  font-weight: 500;
-  box-shadow: var(--shadow-lift);
-}
-
-/* Stack the hero on tablets and phones */
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; }
-  .photo-placeholder { width: min(260px, 70%); }
   .hero-actions .btn { flex: 1 1 auto; }
 }
+
 /* =========================================================
    10. HOMEPAGE INTRO + SERVICE CARDS
    ========================================================= */
@@ -432,7 +397,6 @@ p + p { margin-top: 1rem; }
   box-shadow: var(--shadow-lift);
 }
 
-/* Big faded number in the corner */
 .service-number {
   position: absolute;
   top: 1.25rem;
@@ -460,7 +424,6 @@ p + p { margin-top: 1rem; }
 .service-card h3 { margin-bottom: 0.75rem; }
 .service-card p { font-size: 1rem; }
 
-/* Pushes the link to the bottom of the card */
 .service-link {
   margin-top: auto;
   padding-top: 1.5rem;
@@ -472,13 +435,11 @@ p + p { margin-top: 1rem; }
 .service-link span { display: inline-block; transition: transform 0.2s ease; }
 .service-card:hover .service-link span { transform: translateX(6px); }
 
-/* Card 1: clean white with purple details */
 .service-card--screen { background: var(--white); }
 .service-card--screen .service-icon { background: var(--lavender-100); color: var(--purple-600); }
 .service-card--screen p { color: var(--muted); }
 .service-card--screen .service-link { color: var(--purple-600); }
 
-/* Card 2: deep purple */
 .service-card--ugc {
   background: var(--purple-800);
   border-color: var(--purple-800);
@@ -489,7 +450,6 @@ p + p { margin-top: 1rem; }
 .service-card--ugc p { color: rgba(255, 255, 255, 0.82); }
 .service-card--ugc .service-link { color: var(--gold); }
 
-/* Card 3: soft lavender */
 .service-card--speak {
   background: linear-gradient(160deg, var(--lavender-100), var(--lavender-200));
   border-color: var(--lavender-200);
@@ -507,11 +467,11 @@ p + p { margin-top: 1rem; }
   color: var(--purple-800);
 }
 
-/* Tablets and phones: stack the cards */
 @media (max-width: 900px) {
   .service-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 0; }
 }
+
 /* =========================================================
    11. HERO PHOTO
    ========================================================= */
@@ -527,12 +487,12 @@ p + p { margin-top: 1rem; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top; /* keeps her face in view */
+  object-position: center top;
 }
-
 @media (max-width: 900px) {
   .hero-photo { width: min(260px, 70%); }
 }
+
 /* =========================================================
    12. FOOTER
    ========================================================= */
@@ -585,93 +545,13 @@ p + p { margin-top: 1rem; }
   font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.6);
 }
-.footer-bottom p + p { margin-top: 0; } 
+.footer-bottom p + p { margin-top: 0; }
 
 @media (max-width: 900px) {
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-  /* extra space so the mobile dock never covers the footer */
   .site-footer { padding-bottom: 5rem; }
 }
-/* =========================================================
-   14. PROCESS TIMELINE + CLOSING CTA BAND
-   ========================================================= */
-.timeline {
-  list-style: none;
-  padding: 0;
-  position: relative;
-  max-width: 760px;
-}
 
-/* The vertical line running through the numbers */
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 1.5rem;
-  top: 1.5rem;
-  bottom: 1.5rem;
-  width: 2px;
-  background: var(--lavender-200);
-}
-
-.timeline-step {
-  position: relative;
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
-.timeline-step + .timeline-step { margin-top: 2rem; }
-
-.timeline-number {
-  position: relative;
-  z-index: 1;
-  flex: 0 0 3rem;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: var(--purple-600);
-  color: var(--white);
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
-  box-shadow: 0 0 0 6px var(--white);
-}
-
-.timeline-content {
-  flex: 1;
-  padding: 1.25rem 1.5rem;
-  background: var(--lavender-50);
-  border: 1px solid var(--lavender-100);
-  border-radius: var(--radius-md);
-}
-.timeline-content h3 { margin-bottom: 0.35rem; }
-.timeline-content p { color: var(--muted); font-size: 1rem; }
-
-.process-note {
-  max-width: 62ch;
-  margin-top: 2.5rem;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-
-/* Closing call to action on a dark band */
-.cta-band { text-align: center; }
-.cta-band p {
-  max-width: 54ch;
-  margin: 1rem auto 2rem;
-  color: rgba(255, 255, 255, 0.82);
-}
-.cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
-
-/* Outlined button for dark backgrounds */
-.btn--outline-light { border-color: var(--white); color: var(--white); background: transparent; }
-.btn--outline-light:hover { background: var(--white); color: var(--purple-800); }
-
-@media (max-width: 900px) {
-  .timeline-step { gap: 1rem; }
-  .cta-actions .btn { flex: 1 1 auto; }
-}
 /* =========================================================
    13. INNER PAGES: PAGE HEADER + SERVICE BLOCKS
    ========================================================= */
@@ -775,7 +655,6 @@ p + p { margin-top: 1rem; }
   position: relative;
   max-width: 760px;
 }
-
 .timeline::before {
   content: "";
   position: absolute;
@@ -785,7 +664,6 @@ p + p { margin-top: 1rem; }
   width: 2px;
   background: var(--lavender-200);
 }
-
 .timeline-step {
   position: relative;
   display: flex;
@@ -843,6 +721,7 @@ p + p { margin-top: 1rem; }
   .timeline-step { gap: 1rem; }
   .cta-actions .btn { flex: 1 1 auto; }
 }
+
 /* =========================================================
    15. UGC PAGE EXTRAS
    ========================================================= */
@@ -852,14 +731,11 @@ p + p { margin-top: 1rem; }
   gap: 1.75rem;
   align-items: start;
 }
-
 .small-note {
   margin-top: 1.25rem;
   font-size: 0.9rem;
   color: var(--muted);
 }
-
-/* Highlighted note box (rights, bookings, terms) */
 .notice {
   max-width: 760px;
   margin-top: 2.5rem;
@@ -870,10 +746,10 @@ p + p { margin-top: 1rem; }
   color: var(--ink);
   font-size: 0.97rem;
 }
-
 @media (max-width: 900px) {
   .info-grid { grid-template-columns: 1fr; }
 }
+
 /* =========================================================
    16. ABOUT PAGE
    ========================================================= */
@@ -883,15 +759,12 @@ p + p { margin-top: 1rem; }
   gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
 }
-
 .about-photo-wrap {
   position: sticky;
   top: 8rem;
   display: flex;
   justify-content: center;
 }
-
-/* Circular photo with a soft purple ring behind it */
 .about-photo {
   position: relative;
   width: min(380px, 100%);
@@ -907,7 +780,6 @@ p + p { margin-top: 1rem; }
   object-fit: cover;
   object-position: center top;
 }
-
 .about-text h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 1.5rem; }
 .about-text h1 em { font-style: italic; color: var(--purple-600); }
 .about-text p { color: var(--muted); max-width: 60ch; }
@@ -917,7 +789,6 @@ p + p { margin-top: 1rem; }
   color: var(--ink);
 }
 
-/* Make the cards on this page behave as links */
 a.card { display: block; color: inherit; }
 a.card h3 { margin-bottom: 0.5rem; color: var(--purple-600); }
 a.card p { color: var(--muted); font-size: 1rem; }
@@ -927,12 +798,12 @@ a.card p { color: var(--muted); font-size: 1rem; }
   .about-photo-wrap { position: static; }
   .about-photo { width: min(260px, 70%); }
 }
+
 /* =========================================================
    17. PORTFOLIO + TESTIMONIALS
    ========================================================= */
 .portfolio-section { scroll-margin-top: 1rem; }
 
-/* Row of pills that jump to each category */
 .jump-links {
   list-style: none;
   padding: 0;
@@ -954,7 +825,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
 }
 .jump-links a:hover { background: var(--purple-600); color: var(--white); }
 
-/* Grids */
 .portfolio-grid,
 .testimonial-grid {
   display: grid;
@@ -962,7 +832,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
   gap: 1.75rem;
 }
 
-/* Shown when a section has no items yet */
 .empty-state {
   grid-column: 1 / -1;
   padding: 2.5rem 2rem;
@@ -974,7 +843,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
 .empty-state h3 { margin-bottom: 0.5rem; color: var(--purple-800); }
 .empty-state p { max-width: 46ch; margin: 0 auto 1.5rem; color: var(--muted); }
 
-/* A single portfolio item */
 .portfolio-item {
   display: flex;
   flex-direction: column;
@@ -990,7 +858,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
 .portfolio-media { aspect-ratio: 16 / 10; background: var(--lavender-100); }
 .portfolio-media img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Responsive video (works on phones) */
 .portfolio-media--video { aspect-ratio: 16 / 9; }
 .portfolio-media--video iframe { width: 100%; height: 100%; border: 0; }
 
@@ -999,7 +866,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
 .portfolio-body p { font-size: 0.98rem; color: var(--muted); }
 .portfolio-meta { font-size: 0.9rem !important; color: var(--purple-800) !important; }
 
-/* Label such as "Portfolio sample (spec work)" */
 .badge {
   display: inline-block;
   padding: 0.25rem 0.8rem;
@@ -1012,7 +878,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
   text-transform: uppercase;
 }
 
-/* Testimonial card */
 .testimonial {
   margin: 0;
   padding: 2rem;
@@ -1034,12 +899,12 @@ a.card p { color: var(--muted); font-size: 1rem; }
 .testimonial figcaption strong { color: var(--ink); }
 .testimonial-service { margin-top: 0.25rem; color: var(--purple-600); font-weight: 500; }
 
-/* Client logos */
 .logo-strip { margin-top: 4rem; text-align: center; }
 .logo-strip h3 { margin-bottom: 1.25rem; font-size: 1.1rem; color: var(--muted); }
 .logo-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem 3rem; }
 .logo-row img { height: 40px; width: auto; opacity: 0.75; transition: opacity 0.2s ease; }
 .logo-row img:hover { opacity: 1; }
+
 /* =========================================================
    18. BOOKING / ENQUIRY FORM
    ========================================================= */
@@ -1059,7 +924,7 @@ a.card p { color: var(--muted); font-size: 1rem; }
 }
 .form-step[hidden] { display: none; }
 .form-step legend {
-  float: left;          /* pulls the title inside the card */
+  float: left;
   width: 100%;
   padding: 0;
   margin-bottom: 1.25rem;
@@ -1068,9 +933,8 @@ a.card p { color: var(--muted); font-size: 1rem; }
   font-weight: 600;
   color: var(--purple-800);
 }
-/* Everything after the title starts on a new line below it */
 .form-step legend + * { clear: both; }
-/* Service choice cards */
+
 .service-options { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .service-option { position: relative; cursor: pointer; }
 .service-option input {
@@ -1102,7 +966,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
   outline-offset: 3px;
 }
 
-/* Fields */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 0.5rem; }
 .field { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
 .field--full { grid-column: 1 / -1; }
@@ -1139,7 +1002,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
 .form-note { font-size: 0.93rem; color: var(--muted); }
 .enquiry-form .btn { justify-self: start; }
 
-/* Success message */
 .confirmation {
   padding: 3rem 2rem;
   text-align: center;
@@ -1157,8 +1019,9 @@ a.card p { color: var(--muted); font-size: 1rem; }
   .form-step { padding: 1.5rem 1.25rem; }
   .enquiry-form .btn { justify-self: stretch; }
 }
+
 /* =========================================================
-   19. LEGAL PAGES (long readable text)
+   19. LEGAL PAGES
    ========================================================= */
 .legal { max-width: 760px; }
 .legal h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 2.5rem 0 0.75rem; }
@@ -1167,6 +1030,7 @@ a.card p { color: var(--muted); font-size: 1rem; }
 .legal li + li { margin-top: 0.5rem; }
 .legal a { color: var(--purple-600); text-decoration: underline; }
 .legal .updated { font-size: 0.9rem; }
+
 /* =========================================================
    20. SCROLL REVEAL
    ========================================================= */
@@ -1179,6 +1043,7 @@ a.card p { color: var(--muted); font-size: 1rem; }
   opacity: 1;
   translate: 0 0;
 }
+
 /* =========================================================
    21. BRAND STATEMENT + FAQ
    ========================================================= */
@@ -1211,7 +1076,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
   border-color: var(--purple-500);
   box-shadow: var(--shadow-soft);
 }
-
 .faq-list summary {
   display: flex;
   justify-content: space-between;
@@ -1220,11 +1084,9 @@ a.card p { color: var(--muted); font-size: 1rem; }
   padding: 1.15rem 1.5rem;
   font-weight: 700;
   cursor: pointer;
-  list-style: none;            /* hides the browser's default arrow */
+  list-style: none;
 }
 .faq-list summary::-webkit-details-marker { display: none; }
-
-/* Our own + sign that turns into a - when open */
 .faq-list summary::after {
   content: "+";
   flex: 0 0 auto;
@@ -1239,7 +1101,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
   line-height: 1;
 }
 .faq-list details[open] summary::after { content: "\2212"; }
-
 .faq-list details p {
   padding: 0 1.5rem 1.4rem;
   color: var(--muted);
@@ -1335,6 +1196,7 @@ a.card p { color: var(--muted); font-size: 1rem; }
   .enquiry-details { grid-template-columns: 1fr; gap: 0.15rem; }
   .enquiry-details dd { margin-bottom: 0.6rem; }
 }
+
 /* =========================================================
    23. ADMIN: TABS + CONTENT MANAGER
    ========================================================= */
@@ -1440,7 +1302,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
 
 .form-preview { max-width: 160px; margin-top: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--lavender-200); }
 
-/* Checkboxes inside .field must not stretch like text boxes */
 .field .check-field { display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 500; }
 .field .check-field input { width: auto; margin-top: 0.3rem; padding: 0; }
 
@@ -1448,10 +1309,10 @@ a.card p { color: var(--muted); font-size: 1rem; }
   .content-card { grid-template-columns: 1fr; }
   .content-thumb { width: 100%; height: 160px; }
 }
+
 /* =========================================================
    24. FORM: SPAM TRAP + SPAM CHECK
    ========================================================= */
-/* Hidden from people, but not from bots. Not display:none, which some bots skip. */
 .hp {
   position: absolute;
   left: -9999px;
@@ -1460,22 +1321,19 @@ a.card p { color: var(--muted); font-size: 1rem; }
   overflow: hidden;
 }
 #turnstileBox { min-height: 65px; }
+
 /* =========================================================
    25. PORTFOLIO: BETTER SIZING + IMAGE VIEWER
    ========================================================= */
-
-/* auto-fill (not auto-fit) keeps a single card from stretching across the page */
 .portfolio-grid,
 .testimonial-grid {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   align-items: start;
 }
 
-/* Cards never grow beyond a comfortable size */
 .portfolio-item,
 .testimonial { max-width: 420px; }
 
-/* The preview: a neat 4:3 frame, cropped from the top so headings stay visible */
 .portfolio-media {
   aspect-ratio: 4 / 3;
   width: 100%;
@@ -1490,7 +1348,6 @@ a.card p { color: var(--muted); font-size: 1rem; }
 }
 .portfolio-item:hover .portfolio-media img { transform: scale(1.04); }
 
-/* Images are clickable, so reset the button look */
 .portfolio-media--zoom {
   position: relative;
   display: block;
@@ -1516,10 +1373,8 @@ a.card p { color: var(--muted); font-size: 1rem; }
 .portfolio-item:hover .portfolio-media--zoom::after,
 .portfolio-media--zoom:focus-visible::after { opacity: 1; }
 
-/* Videos keep their own shape */
 .portfolio-media--video { aspect-ratio: 16 / 9; cursor: auto; }
 
-/* The full-size viewer */
 .lightbox {
   max-width: min(92vw, 900px);
   max-height: 92vh;
