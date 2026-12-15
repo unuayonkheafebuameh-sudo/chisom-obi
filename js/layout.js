@@ -1,12 +1,6 @@
-/* Cloudflare Web Analytics: cookie-free visit counts */
-if (!document.querySelector('script[data-cf-beacon]')) {
-  const beacon = document.createElement("script");
-  beacon.defer = true;
-  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
-  beacon.setAttribute"({"5fa0fe6d1a5b4372909f676dfdcfab40"}));
-  document.head.append(beacon);
-}
-/* Favicon: added to every page from here, so we only maintain it once */
+/* =========================================================
+   Favicon: added to every page from here
+   ========================================================= */
 if (!document.querySelector('link[rel="icon"]')) {
   const icon = document.createElement("link");
   icon.rel = "icon";
@@ -14,9 +8,25 @@ if (!document.querySelector('link[rel="icon"]')) {
   icon.href = "/favicon.svg";
   document.head.append(icon);
 }
+
 /* =========================================================
-   layout.js: builds the navbar (desktop + mobile) once
-   and inserts it into every page.
+   OPTIONAL: Cloudflare Web Analytics
+   To switch on: replace YOUR-TOKEN with your token, then
+   delete the /* and */ lines that surround this block.
+   ========================================================= */
+/*
+if (!document.querySelector('script[data-cf-beacon]')) {
+  const beacon = document.createElement("script");
+  beacon.defer = true;
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: "YOUR-TOKEN" }));
+  document.head.append(beacon);
+}
+*/
+
+/* =========================================================
+   layout.js: builds the navbar (desktop + mobile) and the
+   footer once, and inserts them into every page.
    ========================================================= */
 
 // 1. The list of pages. Edit here to change the menu everywhere.
@@ -27,10 +37,10 @@ const NAV_LINKS = [
   { label: "UGC", href: "ugc.html" },
   { label: "Speaking", href: "speaking.html" },
   { label: "Portfolio", href: "portfolio.html" },
-    { label: "Contact", href: "contact.html" },
+  { label: "Contact", href: "contact.html" },
 ];
 
-// 2. Work out which page we are on, so we can highlight its link.
+// 2. Work out which page we are on (Cloudflare may hide ".html")
 let currentPage = location.pathname.split("/").pop() || "index.html";
 if (!currentPage.endsWith(".html")) currentPage += ".html";
 
@@ -105,6 +115,7 @@ backdrop.addEventListener("click", () => setSheet(false));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") setSheet(false);
 });
+
 /* =========================================================
    FOOTER: built once, inserted on every page
    ========================================================= */
@@ -156,5 +167,4 @@ const footerHTML = `
   </footer>
 `;
 
-// Insert the footer at the very end of the page
 document.body.insertAdjacentHTML("beforeend", footerHTML);
