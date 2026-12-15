@@ -10,6 +10,7 @@ const MEDIA_BUCKET = "site-media";
 function publicUrl(path) {
   return db.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
 }
+
 /* ---------- Full-size image viewer ---------- */
 let lightbox;
 
@@ -18,7 +19,7 @@ function openLightbox(src, alt) {
     lightbox = document.createElement("dialog");
     lightbox.className = "lightbox";
 
-    const img = document.createElement("img");
+    const viewerImg = document.createElement("img");
     const close = make("button", "Close", "lightbox-close");
     close.type = "button";
     close.setAttribute("aria-label", "Close image");
@@ -29,12 +30,12 @@ function openLightbox(src, alt) {
       if (e.target === lightbox) lightbox.close();
     });
 
-    lightbox.append(img, close);
+    lightbox.append(viewerImg, close);
     document.body.append(lightbox);
   }
-  const img = lightbox.querySelector("img");
-  img.src = src;
-  img.alt = alt;
+  const shown = lightbox.querySelector("img");
+  shown.src = src;
+  shown.alt = alt;
   lightbox.showModal();
 }
 
@@ -60,7 +61,7 @@ function portfolioCard(item) {
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     media.append(frame);
     card.append(media);
-   } else if (item.image_path) {
+  } else if (item.image_path) {
     const media = make("button", undefined, "portfolio-media portfolio-media--zoom");
     media.type = "button";
     media.setAttribute("aria-label", "View larger image: " + item.title);
