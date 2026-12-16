@@ -1405,3 +1405,5 @@ a.card p { color: var(--muted); font-size: 1rem; }
   font-weight: 700;
   cursor: pointer;
 }
+/* Small purple text link */
+.text-link { color: var(--purple-600); font-weight: 700; text-decoration: underline; }
