@@ -10,19 +10,19 @@ if (!document.querySelector('link[rel="icon"]')) {
 }
 
 /* =========================================================
-   OPTIONAL: Cloudflare Web Analytics
-   To switch on: replace YOUR-TOKEN with your token, then
-   delete the /* and */ lines that surround this block.
+   Cloudflare Web Analytics (cookie-free visit counts).
+   Paste your token between the quotes below to switch it on.
+   Leave it empty to keep analytics off.
    ========================================================= */
-/*
-if (!document.querySelector('script[data-cf-beacon]')) {
+const ANALYTICS_TOKEN = "";
+
+if (ANALYTICS_TOKEN && !document.querySelector("script[data-cf-beacon]")) {
   const beacon = document.createElement("script");
   beacon.defer = true;
   beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
-  beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: "YOUR-TOKEN" }));
+  beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: ANALYTICS_TOKEN }));
   document.head.append(beacon);
 }
-*/
 
 /* =========================================================
    layout.js: builds the navbar (desktop + mobile) and the
