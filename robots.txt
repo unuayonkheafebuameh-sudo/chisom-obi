@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chisom-obi.webdesigndtd.workers.dev/sitemap.xml
